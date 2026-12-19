@@ -376,3 +376,6 @@ Environment.props
 # not the generated dll for thunderstore
 */Package/plugins/*
 .env
+
+# Unity project (holds paid Asset Store content, so local only)
+/EpicJewelsUnity/
