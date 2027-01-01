@@ -25,7 +25,7 @@ namespace EpicJewels
     {
         public const string PluginGUID = "MidnightsFX.EpicJewels";
         public const string PluginName = "EpicJewels";
-        public const string PluginVersion = "1.1.2";
+        public const string PluginVersion = "1.1.3";
 
         public static ManualLogSource Log;
 
@@ -125,13 +125,39 @@ namespace EpicJewels
                 // Read the localization file
                 EJLogger.LogDebug($"Reading localization resource: {embeddedResouce}");
                 string localization = ReadEmbeddedResourceFile(embeddedResouce);
-                // since I use comments in the localization that are not valid JSON those need to be stripped
-                string cleaned_localization = Regex.Replace(localization, @"\/\/.*", "");
                 // Just the localization name
                 var localization_name = embeddedResouce.Split('.');
                 EJLogger.LogDebug($"Adding localization: {localization_name[2]}");
-                Localization.AddJsonFile(localization_name[2], cleaned_localization);
+                Localization.AddJsonFile(localization_name[2], StripComments(localization));
             }
+            AddLocalizationOverrides(Localization);
+        }
+
+        // Jotunn only loads Translations/<Language>/*.json, and does so in its Start, so those files still win over these.
+        private static void AddLocalizationOverrides(CustomLocalization localization) {
+            try {
+                foreach (string path in Directory.GetFiles(BepInEx.Paths.BepInExRootPath, $"{PluginName}.*.json", SearchOption.AllDirectories)) {
+                    string language = Path.GetFileNameWithoutExtension(path).Substring(PluginName.Length + 1);
+                    // Jotunn adds any name it is given to the game's language list, so "German.backup" must not get through
+                    if (!Regex.IsMatch(language, "^[A-Z][A-Za-z_]*$")) {
+                        EJLogger.LogWarning($"Skipping translation override {path}, its name must be {PluginName}.<Language>.json, such as {PluginName}.English.json");
+                        continue;
+                    }
+                    EJLogger.LogInfo($"Loading {language} translation override: {path}");
+                    try {
+                        localization.AddJsonFile(language, StripComments(File.ReadAllText(path)));
+                    } catch (Exception e) {
+                        EJLogger.LogWarning($"Could not load translation override {path}: {e.Message}");
+                    }
+                }
+            } catch (Exception e) {
+                EJLogger.LogWarning($"Could not search for translation overrides: {e.Message}");
+            }
+        }
+
+        // Comments are allowed in the localization files, but are not valid JSON
+        private static string StripComments(string json) {
+            return Regex.Replace(json, @"\/\/.*", "");
         }
 
         /// <summary>

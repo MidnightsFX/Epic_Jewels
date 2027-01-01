@@ -1,3 +1,10 @@
+ **1.1.3**
+ ---
+ ```
+- Adds a Vietnamese translation.
+- Translation override files now load from anywhere in the BepInEx folder.
+ ```
+
  **1.1.2**
  ---
  ```

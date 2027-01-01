@@ -145,8 +145,30 @@ All of the effects can be modified using Jewelcraftings yaml configuration. The 
 ### Translations
 I welcome community translations! If you would like to improve an existing translation please reach out on discord. I provide an up-to-date English translation, others are approximations.
 
-Translation overrides are also supported! Place an override file anywhere in the Bepinex directory. The override file must use the language and the modname.
-eg: `EpicJewels.English.json`. Existing translations can be found on [github](https://github.com/MidnightsFX/epic_jewels_jotunn/tree/master/EpicJewels/translations).
+#### Overriding a translation
+You can change any text yourself, without waiting for an update. Create a file named `EpicJewels.<Language>.json` and place it anywhere in the `BepInEx` folder. The `config` folder is a good place, since mod updates do not touch it:
+
+```
+BepInEx/config/EpicJewels.German.json
+```
+
+Only list the lines you want to change, everything else keeps the included translation. For example:
+
+```json
+{
+  "jc_jade_socket": "Meine Jade",
+  "jc_effect_add_slash_damage": "Messerscharf",
+  "jc_effect_add_slash_damage_desc": "Verursacht zusätzlichen Hiebschaden."
+}
+```
+
+- The language must match the game's name for it, including the capital letter: `English`, `German`, `French`, `Portuguese_Brazilian`.
+- Keep placeholders such as `$1` and `$2`, they are replaced with the effect's values.
+- Save the file as UTF-8 and restart the game after changing it. `BepInEx/LogOutput.log` lists each override file that was loaded.
+
+On version 1.1.2 and older, the file must be at `Translations/German/EpicJewels.json` in the folder that contains `EpicJewels.dll`, and that dll must be in its own folder inside `plugins`. This location still works, and is used over the one above if both change the same text.
+
+All of the keys can be found in the [included translations](https://github.com/MidnightsFX/epic_jewels_jotunn/tree/master/EpicJewels/Localizations).
 
 ## Roadmap
 - More testing & balancing
@@ -159,3 +181,15 @@ Download, extract the contents and toss the folder and/or .dll into the `/BepinE
 - My lack of sleep
 - Smoothbrain for the easy as hell Jewelcrafting API
 - OrianaVenture, Jotunn Modding community and others for always being helpful
+
+<!--
+AI_Assisted_Creation: This assembly was partially or fully created with the assistance of generative AI (Claude Code, using Anthropic's Claude models).
+AI_Model_Vendor: Anthropic
+AI_Generated_Assets: One rune texture was generated with Microsoft's AI image generator.
+-->
+
+---
+
+If you enjoy my mods donations are appreciated. My mods will never be paid and donations are not required.
+
+<a href="https://ko-fi.com/midnightsfx"><img height="36" src="https://storage.ko-fi.com/cdn/kofi2.png?v=3" alt="Support me on Ko-fi"></a>
