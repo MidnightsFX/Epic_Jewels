@@ -27,5 +27,5 @@ publish:
   hexium:
     enabled: true
     base_url: https://valheim.hexium.gg   # required: the community subdomain
-    author_name: MidnightFX
+    author_name: MidnightMods
     communities: [valheim]
